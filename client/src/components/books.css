@@ -1,0 +1,27 @@
+/* Enable 3D rendering context */
+.preserve-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  /* When the book is active, pull it down/up and prepare perspective shifts */
+  .book-opened-state {
+    transform: translateY(-40px) scale(1.1);
+  }
+  
+  /* Trigger the inside book reveal once the wrapper moves */
+  .book-opened-state .inside-pages {
+    opacity: 1;
+    pointer-events: auto;
+    /* Swings the pages open to the right from the left spine boundary */
+    transform: rotateY(0deg); 
+    box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Default state for inside page rotation hiding behind the cover */
+  .inside-pages {
+    transform: rotateY(-90deg);
+  }
